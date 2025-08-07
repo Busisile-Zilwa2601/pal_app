@@ -1,0 +1,37 @@
+
+<div id="app-container">
+    <dx-data-grid
+        id="dataGrid"
+        [dataSource]="dataSource"
+        [allowColumnResizing]="true"
+        [columnAutoWidth]="true"
+        [allowColumnReordering]="true"
+        [showBorders]="true"
+        (onExporting)="exportGrid($event)">
+    
+        <dxo-paging [pageSize]="10"></dxo-paging>
+        <dxo-pager
+            [visible]="true"
+            [showPageSizeSelector]="true"
+            [allowedPageSizes]="[10, 25, 50, 100]"
+        ></dxo-pager>
+        
+        <dxo-search-panel
+            [visible]="true"
+            [highlightCaseSensitive]="true"
+        ></dxo-search-panel>
+    
+        <!-- <dxo-group-panel [visible]="true"></dxo-group-panel>
+        <dxo-grouping [autoExpandAll]="false"></dxo-grouping> -->
+        
+        <dxi-column dataField = "region" dataType='string' [fixed]="true"  sortOrder="asc" [width]="300"></dxi-column>
+        <dxi-column dataField = "country" dataType='string' [width]="200"></dxi-column>
+        <dxi-column dataField = "city" dataType='string' [width]="200"></dxi-column>
+        <dxi-column dataField = "address" dataType='string' [width]="200"></dxi-column>
+        <dxi-column dataField = "postalZip" dataType='string' [width]="100"></dxi-column>
+        <dxo-filter-row [visible]="true"></dxo-filter-row>
+        <dxo-selection mode="single"></dxo-selection>
+        <dxo-export [enabled]="true" [formats]="['xlsx']"></dxo-export>
+    </dx-data-grid>
+
+</div>

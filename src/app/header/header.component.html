@@ -1,0 +1,18 @@
+<nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+  <div class="container-fluid">
+    <a class="navbar-brand">Pal</a>
+    <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item" *ngIf="!userAuthenticated">
+          <a routerLink="/login" routerLinkActive="active" class="nav-link text-dark">Login</a>
+        </li>
+        <li class="nav-item" *ngIf="!userAuthenticated">
+          <a routerLink="/sign-up" routerLinkActive="active" class="nav-link text-dark">Sign-Up</a>
+        </li>
+        <li class="nav-item" *ngIf="userAuthenticated">
+          <button type="button" class="btn btn-link nav-link" (click)="logout($event)" style="margin-top:0">Logout</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
